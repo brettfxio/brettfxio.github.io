@@ -1,23 +1,94 @@
-// Masthead
+// Modern Navigation Header
 //
-// Super small header above the content for site name and short description.
+// Sticky, accessible, and clean navigation for desktop and mobile.
 
-.masthead {
-  padding-top: var(--spacer);
-  padding-bottom: var(--spacer);
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
   margin-bottom: var(--spacer-3);
+  padding: 0.75rem 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.masthead-title {
-  margin-bottom: 0;
+.nav-container {
+  max-width: 45rem;
+  padding-left: var(--spacer-2);
+  padding-right: var(--spacer-2);
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-  a {
-    color: inherit;
+.site-branding {
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--heading-color);
     text-decoration: none;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    .logo-icon {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+
+  .nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--body-color);
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--link-hover-color);
+      background-color: var(--gray-100);
+    }
+
+    &.active {
+      color: var(--link-color);
+      background-color: var(--gray-100);
+      font-weight: 600;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-header {
+    background-color: rgba(33, 37, 41, 0.85); // Matches dark background nicely
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  small {
-    font-weight: 400;
-    opacity: .5;
+  .site-nav {
+    .nav-link {
+      &:hover {
+        background-color: var(--gray-900);
+      }
+
+      &.active {
+        background-color: var(--gray-900);
+      }
+    }
   }
 }

@@ -5,10 +5,147 @@
 
 .page,
 .post {
-  margin-bottom: 4em;
+  margin-bottom: 3.5rem;
 
   li + li {
     margin-top: .25rem;
+  }
+}
+
+// Social Media Composer Box Mockup
+//
+.composer-card {
+  background-color: var(--gray-000);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+  }
+
+  .composer-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .composer-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    .avatar-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      margin-bottom: 0;
+    }
+  }
+
+  .composer-input-placeholder {
+    flex-grow: 1;
+    background-color: var(--body-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 0.65rem 1.25rem;
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--gray-100);
+      border-color: var(--gray-400);
+    }
+  }
+
+  .composer-divider {
+    margin: 1rem 0;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .composer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .composer-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--border-radius);
+    color: var(--gray-700);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
+    .icon {
+      color: var(--link-color);
+    }
+
+    &:hover {
+      background-color: var(--gray-100);
+      color: var(--heading-color);
+    }
+
+    &.submit-post-btn {
+      background-color: var(--link-color);
+      color: #fff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      font-weight: 600;
+
+      &:hover {
+        background-color: var(--link-hover-color);
+        color: #fff;
+      }
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .composer-card {
+    background-color: var(--gray-900);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    .composer-input-placeholder {
+      background-color: var(--gray-800);
+
+      &:hover {
+        background-color: var(--gray-900);
+      }
+    }
+
+    .composer-action-btn {
+      color: var(--gray-400);
+
+      &:hover {
+        background-color: var(--gray-800);
+        color: #fff;
+      }
+
+      &.submit-post-btn {
+        background-color: var(--link-color);
+        color: #fff;
+
+        &:hover {
+          background-color: var(--link-hover-color);
+        }
+      }
+    }
   }
 }
 
@@ -16,52 +153,270 @@
 .page-title,
 .post-title {
   color: var(--heading-color);
-}
-.page-title,
-.post-title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
   margin-top: 0;
+  margin-bottom: 0.5rem;
 }
+
 .post-title a {
   color: inherit;
   text-decoration: none;
+  transition: color 0.2s ease;
 
   &:hover,
   &:focus {
-    text-decoration: underline;
+    color: var(--link-color);
+    text-decoration: none;
   }
 }
 
 // Meta data line below post title
 .post-date {
-  display: block;
-  margin-top: -.5rem;
-  margin-bottom: var(--spacer);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
   color: var(--gray-600);
+
+  &::before {
+    content: "📅";
+    font-size: 0.95rem;
+  }
 }
 
-// Status updates
-.post-status {
-  padding: var(--spacer);
-  background-color: var(--gray-000);
-  border-left: 4px solid var(--blue);
-  border-radius: var(--border-radius);
+// Modern styling for full blog post container or card in feed
+.blog-post-card {
+  background-color: var(--body-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 3.5rem;
+  margin-bottom: 3.5rem;
 
-  .post-status-content {
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
+  &:last-of-type {
+    border-bottom: none;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
   }
 
-  .post-date {
-    margin-top: 0;
-    margin-bottom: 0;
-    font-size: 0.85rem;
+  // Optimize text spacing for article reading
+  p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    color: var(--body-color);
+    letter-spacing: -0.01em;
+  }
+
+  // Inline links inside post body
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--link-hover-color);
+    }
+  }
+
+  // Optimize list formatting in post contents
+  ul, ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+
+    li {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
   }
 }
 
 @media (prefers-color-scheme: dark) {
-  .post-status {
+  .blog-post-card {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+// Status updates redesigned as social media micro-cards
+.post-status-card {
+  background-color: var(--gray-000);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+  }
+
+  .post-status-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .post-status-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    .avatar-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      margin-bottom: 0;
+    }
+  }
+
+  .post-status-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    .author-name {
+      font-weight: 700;
+      color: var(--heading-color);
+      font-size: 0.95rem;
+    }
+
+    .author-handle {
+      color: var(--gray-600);
+      font-size: 0.85rem;
+    }
+  }
+
+  .post-status-date {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .status-badge {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--gray-200);
+    color: var(--gray-700);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .post-status-content {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--heading-color);
+    margin-bottom: 1.25rem;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .post-status-actions {
+    display: flex;
+    gap: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.75rem;
+  }
+
+  .status-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: none;
+    border: none;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--border-radius);
+    color: var(--gray-600);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
+    .action-icon {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    &:hover {
+      background-color: var(--gray-100);
+      color: var(--heading-color);
+
+      // Unique hover coloring like real social media platforms
+      &[aria-label^="Like"] {
+        color: var(--red);
+        background-color: rgba(250, 82, 82, 0.1);
+      }
+
+      &[aria-label^="Comment"] {
+        color: var(--blue);
+        background-color: rgba(34, 139, 230, 0.1);
+      }
+
+      &[aria-label^="Repost"] {
+        color: var(--teal);
+        background-color: rgba(18, 184, 134, 0.1);
+      }
+
+      &[aria-label^="Share"] {
+        color: var(--grape);
+        background-color: rgba(190, 75, 219, 0.1);
+      }
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .post-status-card {
     background-color: var(--gray-900);
-    border-left-color: var(--blue-300);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    .status-badge {
+      background-color: var(--gray-800);
+      color: var(--gray-300);
+    }
+
+    .post-status-actions {
+      border-top-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .status-action-btn {
+      &:hover {
+        background-color: var(--gray-800);
+        color: #fff;
+      }
+    }
   }
 }
 
